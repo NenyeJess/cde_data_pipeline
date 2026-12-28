@@ -1,0 +1,6 @@
+
+version: 2
+models:
+  - name: stg_marketing_campaigns_promos
+    description: Facebook campaign history
+

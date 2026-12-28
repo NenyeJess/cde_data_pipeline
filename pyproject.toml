@@ -1,0 +1,33 @@
+[project]
+name = "cde-data-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "NenyeJess", email = "chinenye481@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "apache-airflow>=3.4.1",
+    "boto3>=1.44.23",
+    "dbt-databricks>=1.13.2",
+    "fastparquet>=2026.11.0",
+    "gsheet-pandas>=0.2.6",
+    "pandas>=3.1.2",
+    "psycopg>=3.3.10",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "s3fs>=0.4.2",
+]
+
+[project.scripts]
+cde-data-pipeline = "cde_data_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "dbt",
+]

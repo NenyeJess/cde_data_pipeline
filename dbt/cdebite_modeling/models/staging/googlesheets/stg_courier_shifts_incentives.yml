@@ -1,0 +1,6 @@
+
+version: 2
+models:
+  - name: stg_courier_shifts_incentives
+    description: Facebook campaign history
+  

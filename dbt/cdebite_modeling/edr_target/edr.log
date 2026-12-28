@@ -1,0 +1,263 @@
+2026-12-24 13:57:35 — INFO — Running with edr=0.26.2
+2026-12-24 13:57:35 — DEBUG — profiles.yml not found at .\profiles.yml
+2026-12-24 13:57:35 — INFO — Installing packages for edr internal dbt package...
+2026-12-24 13:57:35 — INFO — Running dbt command --log-format json deps --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 13:57:43 — DEBUG — Result bytes size for command '--log-format json deps --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 2895
+2026-12-24 13:57:43 — INFO — Running with dbt=1.12.3
+2026-12-24 13:57:43 — INFO — Installing dbt-labs/dbt_utils
+2026-12-24 13:57:43 — INFO — Installed from version 0.8.6
+2026-12-24 13:57:43 — INFO — Updated version available: 1.4.2
+2026-12-24 13:57:43 — INFO — Installing elementary-data/elementary
+2026-12-24 13:57:43 — INFO — Installed from version 0.26.1
+2026-12-24 13:57:43 — INFO — Up to date!
+2026-12-24 13:57:43 — INFO — 
+2026-12-24 13:57:43 — INFO — Updates available for packages: ['dbt-labs/dbt_utils']                 
+Update your versions in packages.yml, then run dbt deps
+2026-12-24 13:57:43 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+[31;20m2026-12-24 13:57:46 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-12-24 13:57:46 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 13:57:50 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 27, in _inner_run_command
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\subprocess.py", line 569, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['dbt', '--log-format', 'json', 'run-operation', 'elementary.log_macro_results', '--args', '{"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}}', '--project-dir', 'C:\\Users\\chine\\cde_data_pipeline\\venv\\Lib\\site-packages\\elementary\\monitor\\dbt_project', '--profiles-dir', 'C:\\Users\\chine\\cde_data_pipeline\\dbt\\cdebite_modeling']' returned non-zero exit status 2.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\data_monitoring\data_monitoring.py", line 139, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 48, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'elementary'
+2026-12-24 13:57:50 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+[31;20m2026-12-24 13:57:53 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-12-24 13:57:53 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+[31;20m2026-12-24 13:57:57 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 27, in _inner_run_command
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\subprocess.py", line 569, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['dbt', '--log-format', 'json', 'run-operation', 'elementary.log_macro_results', '--args', '{"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}}', '--project-dir', 'C:\\Users\\chine\\cde_data_pipeline\\venv\\Lib\\site-packages\\elementary\\monitor\\dbt_project', '--profiles-dir', 'C:\\Users\\chine\\cde_data_pipeline\\dbt\\cdebite_modeling']' returned non-zero exit status 2.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\api\report\report.py", line 85, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\api\tests\tests.py", line 53, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\api\tests\tests.py", line 67, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\fetchers\tests\tests.py", line 27, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 48, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'elementary'
+2026-12-24 14:00:44 — INFO — Running with edr=0.26.2
+2026-12-24 14:00:44 — DEBUG — Target '{{ env_var('DBT_TARGET', 'dev') }}' not found in profile outputs
+2026-12-24 14:00:44 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:01:10 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 4045
+2026-12-24 14:01:10 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:01:17 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1600
+2026-12-24 14:01:17 — INFO — edr (0.26.2) and Elementary's dbt package (0.26.1) are compatible.
+2026-12-24 14:01:17 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:01:24 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1540
+2026-12-24 14:01:24 — INFO — Elementary's database and schema: 'cdebite_staging.bronze_dev'
+2026-12-24 14:01:24 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:01:39 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:01:39 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 90, "invocations_per_test": 720}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:01:51 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 90, "invocations_per_test": 720}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:01:51 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:02:02 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:02:02 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:02:13 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:02:13 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:02:26 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:02:26 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:02:38 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:02:38 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:02:50 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:02:50 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:03:01 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:03:01 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 90, "exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+[31;20m2026-12-24 14:03:12 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error while running operation: Database Error
+  Database Error
+    [UC_DEPENDENCY_DOES_NOT_EXIST] Dependency does not exist in Unity Catalog:
+     Table 'cdebite_staging.bronze_dev.model_run_results' is invalid because one of the underlying resources does not exist. Table 'cdebite_bronze.bronze_dev.dbt_models' does not exist. SQLSTATE: 42P01
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 27, in _inner_run_command
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\subprocess.py", line 569, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['dbt', '--log-format', 'json', 'run-operation', 'elementary.log_macro_results', '--args', '{"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 90, "exclude_elementary": true}}', '--project-dir', 'C:\\Users\\chine\\cde_data_pipeline\\venv\\Lib\\site-packages\\elementary\\monitor\\dbt_project', '--profiles-dir', 'C:\\Users\\chine\\cde_data_pipeline\\dbt\\cdebite_modeling']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\api\report\report.py", line 126, in get_report_data
+    models_runs = models_api.get_models_runs(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\api\models\models.py", line 54, in get_models_runs
+    model_runs_results = self.models_fetcher.get_models_runs(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\fetchers\models\models.py", line 26, in get_models_runs
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 369, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 227, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 404, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 550, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\AppData\Local\Programs\Python\Python311-arm64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\tenacity\__init__.py", line 553, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\command_line_dbt_runner.py", line 264, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\clients\dbt\subprocess_dbt_runner.py", line 48, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+[[31mERROR[0m]: Encountered an error while running operation: Database Error
+  Database Error
+    [UC_DEPENDENCY_DOES_NOT_EXIST] Dependency does not exist in Unity Catalog:
+     Table 'cdebite_staging.bronze_dev.model_run_results' is invalid because one of the underlying resources does not exist. Table 'cdebite_bronze.bronze_dev.dbt_models' does not exist. SQLSTATE: 42P01
+2026-12-24 14:15:02 — INFO — Running with edr=0.26.2
+2026-12-24 14:15:02 — DEBUG — Target '{{ env_var('DBT_TARGET', 'dev') }}' not found in profile outputs
+2026-12-24 14:15:02 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:15:13 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 3682
+2026-12-24 14:15:13 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:15:20 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1600
+2026-12-24 14:15:20 — INFO — edr (0.26.2) and Elementary's dbt package (0.26.1) are compatible.
+2026-12-24 14:15:20 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:15:27 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1536
+2026-12-24 14:15:27 — INFO — Elementary's database and schema: 'cdebite_staging.bronze_dev'
+2026-12-24 14:15:27 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:15:39 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 90, "invocations_per_test": 720, "disable_passed_test_metrics": false, "skip_test_result_rows": false}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:15:39 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 90, "invocations_per_test": 720}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:15:51 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 90, "invocations_per_test": 720}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:15:51 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:01 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:16:01 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:12 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:16:12 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:23 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1480
+2026-12-24 14:16:23 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:34 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 14332
+2026-12-24 14:16:34 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:46 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:16:46 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:16:57 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:16:57 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 90, "exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:17:07 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 90, "exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1484
+2026-12-24 14:17:07 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:17:18 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 1616
+2026-12-24 14:17:18 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:17:30 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 8116
+2026-12-24 14:17:30 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:17:41 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 5162
+2026-12-24 14:17:41 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:17:52 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 8544
+2026-12-24 14:17:52 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling
+2026-12-24 14:18:04 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir C:\Users\chine\cde_data_pipeline\venv\Lib\site-packages\elementary\monitor\dbt_project --profiles-dir C:\Users\chine\cde_data_pipeline\dbt\cdebite_modeling' is 2029

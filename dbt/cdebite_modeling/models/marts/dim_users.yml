@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: Facebook ad details
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+

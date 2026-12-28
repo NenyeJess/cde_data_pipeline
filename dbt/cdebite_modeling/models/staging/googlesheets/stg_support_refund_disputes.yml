@@ -1,0 +1,8 @@
+
+
+version: 2
+models:
+  - name: stg_support_refund_disputes
+    description: Facebook campaign history
+
+     

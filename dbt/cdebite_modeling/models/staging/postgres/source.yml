@@ -1,0 +1,50 @@
+sources:
+  - name: postgres
+    database: cdebite_staging
+    description: data from postgres database
+    schema: raw_data
+    config:
+      enabled: true
+      meta:
+        owner: "@cde_engineer"
+      freshness:
+        warn_after:
+          count: 2
+          period: day
+
+    tables:
+      - name: users
+        description: campaign data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: user_id
+
+      - name: restaurants
+        description: adgroups data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: restaurant_id
+
+      - name: orders
+        description: ads data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: orders_id
+
+      - name: order_items
+        description: accounts data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: order_item_id
+
+      - name: payments
+        description: accounts data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: payment_id
+
+      - name: couriers
+        description: accounts data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: courier_id

@@ -1,0 +1,6 @@
+
+version: 2
+models:
+  - name: stg_couriers
+    description: Facebook campaign history
+    

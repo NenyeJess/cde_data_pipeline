@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_restuarant_details
+    description: Facebook ad details
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - not_null
+
+
+
+    

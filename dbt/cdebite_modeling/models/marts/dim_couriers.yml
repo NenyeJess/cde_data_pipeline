@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_couriers
+    description: Facebook ad details
+    columns:
+      - name: courier_id
+        data_tests:
+          - not_null
+

@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_order_stats
+    description: Facebook ad details
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+

@@ -1,0 +1,39 @@
+sources:
+  - name: googlesheets
+    database: cdebite_staging
+    description: data from  googlesheets
+    schema: raw_data
+    config:
+      enabled: true
+      meta:
+        owner: "@cde_engineer"
+      freshness:
+        warn_after:
+          count: 2
+          period: day
+
+    tables:
+      - name: support_refunds_disputes
+        description: campaign data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: ticket_id
+
+      - name: restuarant_commission_contracts
+        description: adgroups data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: contract_id
+
+      - name: marketing_campaigns_promos
+        description: ads data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: campaign_promo_id
+
+      - name: courier_shifts_incentives
+        description: accounts data from  facebook plaform (static)
+        config:
+          enabled: true
+          event_time: shift_id
+

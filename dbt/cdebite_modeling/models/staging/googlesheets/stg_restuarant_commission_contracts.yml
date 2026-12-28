@@ -1,0 +1,6 @@
+
+version: 2
+models:
+  - name: stg_restuarant_commission_contracts
+    description: Facebook campaign history
+

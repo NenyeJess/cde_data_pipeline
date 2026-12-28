@@ -1,0 +1,29 @@
+sources:
+  - name: s3
+    database: cdebite_staging
+    description: data from  s3 bucket
+    schema: raw_data
+    config:
+      enabled: true
+      meta:
+        owner: "@cde_engineer"
+      freshness:
+        warn_after:
+          count: 2
+          period: day
+
+    tables:
+      - name: app_events
+        description: data regarding app delivery events
+        config:
+          enabled: true
+          event_time: session_id 
+
+      - name: driver_gps_pings
+        description: contains data on gps location pings of driver
+        config:
+          enabled: true
+          event_time: ping_id
+
+      
+
